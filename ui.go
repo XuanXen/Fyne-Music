@@ -472,28 +472,6 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 		}
 	})
 
-	realMusicButton := widget.NewButton(
-		"Search Via Online ",
-		func() {
-			judul, artis, genre, cover :=
-				cariMusik(
-					searchEntry.Text,
-				)
-			_ = cover
-			if judul == "" {
-				dialog.ShowInformation(
-					"Not Found",
-					"Lagu Ga ketemu",
-					window,
-				)
-				return
-			}
-			judulEntry.SetText(judul)
-			artisEntry.SetText(artis)
-			genreEntry.SetText(genre)
-		},
-	)
-
 	sortButton := widget.NewButton("Selection Sort A-Z", func() {
 
 		SelectionSortAsc()
@@ -550,8 +528,6 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 				searchButton,
 
 				binaryButton,
-
-				realMusicButton,
 			),
 			searchResult,
 		),
