@@ -1,0 +1,23 @@
+[
+   {
+      "Judul": "Tes A",
+      "Artis": "A",
+      "Genre": "Happy",
+      "Rating": 5,
+      "FilePath": ""
+   },
+   {
+      "Judul": "Test B",
+      "Artis": "B",
+      "Genre": "Sad",
+      "Rating": 4,
+      "FilePath": ""
+   },
+   {
+      "Judul": "Test",
+      "Artis": "Peter",
+      "Genre": "Happy",
+      "Rating": 5,
+      "FilePath": ""
+   }
+]
