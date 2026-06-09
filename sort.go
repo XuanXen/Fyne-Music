@@ -20,8 +20,7 @@ func SelectionSortDesc() {
 
 		for j := i; j < jumlahData; j++ {
 
-			if daftarMusik[j].Artis >
-				daftarMusik[maxIndex].Artis {
+			if daftarMusik[j].Artis > daftarMusik[maxIndex].Artis {
 
 				maxIndex = j
 			}
@@ -43,8 +42,7 @@ func InsertionSortAsc() {
 
 		j := i - 1
 
-		for j >= 0 &&
-			daftarMusik[j].Artis > key.Artis {
+		for j >= 0 && daftarMusik[j].Artis > key.Artis {
 
 			daftarMusik[j+1] =
 				daftarMusik[j]
@@ -64,8 +62,7 @@ func InsertionSortDesc() {
 
 		j := i - 1
 
-		for j >= 0 &&
-			daftarMusik[j].Artis < key.Artis {
+		for j >= 0 && daftarMusik[j].Artis < key.Artis {
 
 			daftarMusik[j+1] =
 				daftarMusik[j]
