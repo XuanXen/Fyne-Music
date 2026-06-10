@@ -18,50 +18,37 @@ import (
 	"github.com/faiface/beep/speaker"
 )
 
-var currentStreamer beep.StreamSeekCloser
-var currentCtrl *beep.Ctrl
+var currentStreamer beep.StreamSeekCloser // lagu yang diputar
+var currentCtrl *beep.Ctrl                //saat lagu terputar
 
 func PlayMusic(
 	filePath string,
 ) {
-
 	if currentStreamer != nil {
-
 		currentStreamer.Close()
 	}
-
 	f, err := os.Open(filePath)
-
 	if err != nil {
 		return
 	}
-
 	streamer,
 		_,
-		err := mp3.Decode(f)
-
+		err := mp3.Decode(f) // mp3 > decode > audio stream > disimpan ke streamer
 	if err != nil {
-
-		println(err.Error())
-
+		println(err.Error()) //MPEG 2.5 version not supported
 		return
 	}
-
-	currentStreamer = streamer
-
-	currentCtrl = &beep.Ctrl{
-
-		Streamer: streamer,
-
-		Paused: false,
+	currentStreamer = streamer // simpan lagu yang sedang aktif, untuk func play/stop/pause
+	currentCtrl = &beep.Ctrl{  // buat controler
+		Streamer: streamer, // controler mengendalikan ini
+		Paused:   false,
 	}
-
-	speaker.Play(currentCtrl)
+	speaker.Play(currentCtrl) // keluar suara
 }
 
 func PauseMusic() {
 	if currentCtrl != nil {
-		currentCtrl.Paused = !currentCtrl.Paused
+		currentCtrl.Paused = !currentCtrl.Paused //awalnya false, ketika press pause maka jadi true
 	}
 }
 
@@ -112,10 +99,9 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 	// Template reusable dul biar gak buat card berkali-kali
 	// Di dalem sini ada Edit, kalo di klik dia akan otomatis keisi data lama dan tinggal resubmit
 	// Ada Remove juga, dia hapus array, hapus Card di UI dan update Dashboardnya
-	CreateMusicCard := func(index int) *widget.Card {
+	CreateMusicCard := func(index int) *widget.Card { //reusable component
 
 		var musicCard *widget.Card // Ini isinya Visual Card lagu, ada judul artis dll
-
 		playButton := widget.NewButton(
 			"▶ Play",
 			func() {
@@ -126,21 +112,15 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 		)
 
 		pauseButton := widget.NewButton(
-
 			"⏸ Pause",
-
 			func() {
-
 				PauseMusic()
 			},
 		)
 
 		stopButton := widget.NewButton(
-
 			"⏹ Stop",
-
 			func() {
-
 				StopMusic()
 			},
 		)
@@ -148,7 +128,6 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 		playButton.Alignment = widget.ButtonAlignCenter
 
 		editButton := widget.NewButton("✏️ Edit", func() {
-
 			judulEntry.SetText(
 				daftarMusik[index].Judul,
 			)
@@ -167,7 +146,6 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 					daftarMusik[index].Rating,
 				),
 			)
-
 			editIndex = index
 		})
 
@@ -175,7 +153,6 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 		editButton.Alignment = widget.ButtonAlignCenter
 
 		deleteButton := widget.NewButton("🗑️ Delete", func() {
-
 			hapusMusik(index)
 			savetoJSON()
 			totalSongsLabel.SetText(

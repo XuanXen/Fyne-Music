@@ -1,23 +1,9 @@
 [
    {
-      "Judul": "Tes A",
-      "Artis": "A",
-      "Genre": "Happy",
-      "Rating": 5,
-      "FilePath": ""
-   },
-   {
-      "Judul": "Test B",
-      "Artis": "B",
-      "Genre": "Sad",
-      "Rating": 4,
-      "FilePath": ""
-   },
-   {
-      "Judul": "Test",
-      "Artis": "Peter",
-      "Genre": "Happy",
-      "Rating": 5,
+      "Judul": "tezt",
+      "Artis": "adrian",
+      "Genre": "nn",
+      "Rating": 3.9,
       "FilePath": ""
    }
 ]

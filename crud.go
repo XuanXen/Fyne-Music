@@ -42,7 +42,7 @@ func hapusMusik(index int) {
 
 func CariTopArtist() string {
 	if jumlahData == 0 {
-		return "No Artist"
+		return "No Artist" //2zxchuhuz
 	}
 
 	TopArtist := daftarMusik[0].Artis
