@@ -270,7 +270,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 			return
 		}
 
-		//rating skala 1-6
+		//rating skala 1-5
 		if rating < 1 || rating > 5 {
 			dialog.ShowInformation(
 				"Error",
@@ -496,7 +496,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 	// Interaktif Search, dan bagian UI Search semua disini
 	searchSection := widget.NewCard(
 		"Search Music",
-		"Search Jika Ingin Menggunakan Search By Judul, Binary Untuk Search by Artist, Kamu juga bisa menggunakan Online Search untuk auto fill formnya :)",
+		"Search Jika Ingin Menggunakan Search By Judul, Binary Untuk Search by Artist",
 
 		container.NewVBox(
 			searchEntry,
@@ -569,7 +569,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 
 	//Navbar biar enak di styling
 	homeButton := widget.NewButton(
-		"🏠 Home",
+		"Home",
 		func() {
 
 			scrollContent.Offset.Y = 0
@@ -578,7 +578,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 	)
 
 	addMusicButton := widget.NewButton(
-		"➕ Add Music",
+		"Add Music",
 		func() {
 
 			scrollContent.Offset.Y = 250
@@ -587,7 +587,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 	)
 
 	libraryButton := widget.NewButton(
-		"🎼 Library",
+		"Library",
 		func() {
 
 			scrollContent.Offset.Y = 500
@@ -596,7 +596,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 	)
 
 	searchNavButton := widget.NewButton(
-		"🔍 Search",
+		"Search",
 		func() {
 
 			scrollContent.Offset.Y = 900
@@ -605,7 +605,7 @@ func makeUI(window fyne.Window) fyne.CanvasObject {
 	)
 
 	sortNavButton := widget.NewButton(
-		"📊 Sort",
+		"Sort",
 		func() {
 
 			scrollContent.Offset.Y = 1100
